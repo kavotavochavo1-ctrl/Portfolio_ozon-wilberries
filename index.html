@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Владислав Изотов — дизайн карточек для Wildberries и Ozon</title>
+<meta name="description" content="Портфолио: инфографика и карточки товаров для Wildberries и Ozon. Санкт-Петербург, работаю удалённо.">
+<meta property="og:title" content="Карточки для Wildberries и Ozon, которые кликают">
+<meta property="og:description" content="Портфолио дизайнера карточек товаров. Быстро, аккуратно, пачками.">
+<meta property="og:image" content="https://kavotavochavo1-ctrl.github.io/Portfolio_ozon-wilberries/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b0305a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23fffdf8' text-anchor='middle'%3EК%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Onest:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+// по умолчанию ночь; выбор за шнурком сохраняется на сессию
+(function (r) {
+  r.classList.add('js');
+  var t = null; try { t = sessionStorage.getItem('theme'); } catch (e) {}
+  r.dataset.theme = t || 'night';
+})(document.documentElement);
+</script>
+</head>
+<body>
+
+<button class="cord" id="cord" type="button" role="switch" aria-checked="false" aria-label="Включить день или ночь">
+  <img src="img/room/cord.webp" alt="" draggable="false"><span class="mono" id="cord-hint">потяните</span>
+</button>
+
+<main id="top">
+
+<!-- HERO: комната, окно на Петербург и кот -->
+<header class="room">
+  <div class="id mono">
+    <p>Владислав Изотов</p>
+    <p>Санкт-Петербург</p>
+    <p><time id="clock">МСК</time></p>
+    <p id="weather" hidden></p>
+  </div>
+  <nav class="links mono" aria-label="Навигация">
+    <a href="#works">Работы</a>
+    <a href="https://t.me/Tarikff" target="_blank" rel="noopener">Telegram</a>
+    <a href="#outro">Написать</a>
+  </nav>
+
+  <button class="window" id="window" type="button" aria-pressed="false" aria-label="Открыть окно и услышать Петербург">
+    <span class="w-view">
+      <video class="w-vid day" muted loop playsinline preload="auto" poster="img/room/view-day.webp" data-src="img/room/view-day.mp4"></video>
+      <video class="w-vid night" muted loop playsinline preload="auto" poster="img/room/view-night.webp" data-src="img/room/view-night.mp4"></video>
+      <canvas class="w-snow" id="snow" aria-hidden="true"></canvas>
+    </span>
+    <img class="w-frame" src="img/room/frame.webp" alt="">
+    <span class="w-sashes">
+      <span class="w-sash w-sash--top"><span class="w-glass"></span><img src="img/room/sash-top.webp" alt=""></span>
+      <span class="w-sash w-sash--low"><span class="w-glass"></span><img src="img/room/sash-low.webp" alt=""><span class="w-lift"><img src="img/room/lift.webp" alt="" draggable="false"></span></span>
+    </span>
+    <span class="w-cat-shadow" aria-hidden="true"></span>
+    <canvas class="w-cat" id="cat" aria-hidden="true"></canvas>
+  </button>
+  <p class="w-hint mono" id="w-hint">Поднимите окно, чтобы услышать Питер</p>
+
+  <div class="intro">
+    <h1 class="rv">Карточки, которые <em>кликают</em></h1>
+    <p class="rv" style="--d:.1s">Дизайн карточек и инфографики для Wildberries и Ozon. Быстро, аккуратно, хоть сотней товаров сразу.</p>
+  </div>
+  <a class="to-work mono" href="#works">Работы ↓</a>
+</header>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="section-head">
+    <h2 class="rv">Работы</h2>
+  </div>
+  <div class="filters rv" role="group" aria-label="Категории">
+    <button class="chip is-on" data-f="all">Все</button>
+    <button class="chip" data-f="tech">Электроника</button>
+    <button class="chip" data-f="beauty">Красота</button>
+    <button class="chip" data-f="home">Дом</button>
+    <button class="chip" data-f="fashion">Одежда и спорт</button>
+    <button class="chip" data-f="kids">Детям</button>
+  </div>
+  <ul class="grid rv" id="grid"></ul>
+</section>
+
+<!-- ПРИМЕР ПОЛНОЙ КАРТОЧКИ: как галерея товара на маркетплейсе -->
+<section class="set" id="set">
+  <div class="section-head">
+    <h2 class="rv">Пример полной карточки</h2>
+  </div>
+  <div class="pdp rv">
+    <div class="pdp__view">
+      <button class="pdp__main" type="button" data-zoom="img/set/1-main.webp" aria-label="Открыть слайд крупно"><img id="pdp-img" draggable="false" src="img/set/1-main.webp" alt="Слайд 1: главный слайд" width="900" height="1200"></button>
+    </div>
+    <ol class="pdp__list">
+      <li><button class="pdp__item" type="button" aria-pressed="true" data-src="img/set/1-main.webp" data-alt="Слайд 1: главный слайд"><img src="img/set/1-main.webp" alt="" loading="lazy" width="900" height="1200"><span><b>Главный слайд</b>Что это и почему мне. Его видят в ленте, от него зависит клик.</span></button></li>
+      <li><button class="pdp__item" type="button" aria-pressed="false" data-src="img/set/2-benefits.webp" data-alt="Слайд 2: выгоды"><img src="img/set/2-benefits.webp" alt="" loading="lazy" width="900" height="1200"><span><b>Выгоды</b>Зачем покупать, языком покупателя, а не списком характеристик.</span></button></li>
+      <li><button class="pdp__item" type="button" aria-pressed="false" data-src="img/set/3-specs.webp" data-alt="Слайд 3: характеристики"><img src="img/set/3-specs.webp" alt="" loading="lazy" width="900" height="1200"><span><b>Характеристики</b>Размеры и цифры, чтобы меньше спрашивали в чате.</span></button></li>
+      <li><button class="pdp__item" type="button" aria-pressed="false" data-src="img/set/4-lifestyle.webp" data-alt="Слайд 4: сценарии"><img src="img/set/4-lifestyle.webp" alt="" loading="lazy" width="900" height="1200"><span><b>Сценарии</b>Товар в жизни: где и как им пользоваться.</span></button></li>
+      <li><button class="pdp__item" type="button" aria-pressed="false" data-src="img/set/5-kit.webp" data-alt="Слайд 5: комплектация"><img src="img/set/5-kit.webp" alt="" loading="lazy" width="900" height="1200"><span><b>Комплектация</b>Что придёт в коробке. Меньше возвратов.</span></button></li>
+    </ol>
+    <p class="pdp__cap" id="pdp-cap" aria-live="polite"><b>Главный слайд</b>Что это и почему мне. Его видят в ленте, от него зависит клик.</p>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="ba">
+  <div class="section-head">
+    <h2 class="rv">Было и <em>стало</em></h2>
+  </div>
+  <div class="ba__pairs">
+    <div class="ba__pair rv">
+      <figure class="ba__raw"><img src="img/before/candle-raw.webp" alt="Исходное фото свечи" loading="lazy"><figcaption>фото селлера</figcaption></figure>
+      <svg class="ba__arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 14c14-6 30-7 52-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M46 4l10 8-11 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <figure><img src="img/before/candle-card.webp" alt="Готовая карточка свечи" loading="lazy"><figcaption>карточка для WB</figcaption></figure>
+    </div>
+    <div class="ba__pair rv" style="--d:.12s">
+      <figure class="ba__raw"><img src="img/before/bottle-raw.webp" alt="Исходное фото бутылки" loading="lazy"><figcaption>фото селлера</figcaption></figure>
+      <svg class="ba__arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 14c14-6 30-7 52-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M46 4l10 8-11 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <figure><img src="img/before/bottle-card.webp" alt="Готовая карточка бутылки" loading="lazy"><figcaption>карточка для Ozon</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT: портрет в раме на стене -->
+<section class="about" id="about">
+  <figure class="portrait rv">
+    <span class="portrait__frame"><img src="img/me/portrait.webp" alt="Владислав Изотов" loading="lazy" width="900" height="900"></span>
+    <figcaption class="plate"><span>Владислав Изотов</span><small>дизайнер карточек · Санкт-Петербург</small></figcaption>
+  </figure>
+  <div class="about__text">
+    <h2 class="rv">Обо мне</h2>
+    <p>Привет! Я Владислав, из Питера, города, где солнце бывает по праздникам, поэтому яркие карточки я рисую из чистого упрямства.</p>
+    <p>Подхожу к задаче как к своему магазину: разбираюсь в товаре, смотрю конкурентов, думаю, за что покупатель зацепится глазом в ленте. Работаю быстро и могу взять сразу большую пачку товаров, и качество от этого не проседает.</p>
+    <p>Сроки называю честно и держу. Если что-то идёт не так, скажу сразу, а не в день сдачи.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-head"><h2 class="rv">Как работаю</h2></div>
+  <ol class="steps">
+    <li class="rv" style="--d:0s"><b>Бриф</b><span>Фото товара, характеристики, что важно и что нельзя писать. Можно голосовым, разберусь.</span></li>
+    <li class="rv" style="--d:.08s"><b>Структура</b><span>Смотрю топ категории, собираю тексты и порядок слайдов до начала дизайна.</span></li>
+    <li class="rv" style="--d:.16s"><b>Дизайн</b><span>Рисую главный слайд, согласуем стиль, дальше вся серия в нём.</span></li>
+    <li class="rv" style="--d:.24s"><b>Сдача</b><span>Вношу правки и отдаю файлы в размерах Wildberries и Ozon, готовые к загрузке.</span></li>
+  </ol>
+
+  <div class="faq rv">
+    <details><summary>Что нужно от вас?</summary><p>Фото товара (можно с телефона), характеристики и ссылки на конкурентов, которые нравятся. Если есть брендбук, тоже присылайте.</p></details>
+    <details><summary>Работаете с WB и Ozon одновременно?</summary><p>Да. Делаю серию под 3:4 (900×1200) и адаптирую под требования обеих площадок.</p></details>
+    <details><summary>Можно сразу много товаров?</summary><p>Можно и нужно: это моя любимая часть. Делаю единый стиль на всю линейку, так магазин узнают в ленте.</p></details>
+    <details><summary>Сколько стоит?</summary><p>Зависит от количества слайдов и товаров. Напишите, что продаёте, и я назову цену и срок до старта.</p></details>
+  </div>
+</section>
+
+<!-- OUTRO: почтовый ящик -->
+<section class="outro" id="outro">
+  <button class="mailbox rv" id="mailbox" type="button" aria-label="Опустить письмо: скопировать почту Vlad-Izotov-seo@yandex.com">
+    <img class="box" src="img/room/mailbox.webp" alt="" loading="lazy">
+    <span class="slot"><img class="letter" src="img/room/envelope.webp" alt="" loading="lazy" draggable="false"></span>
+  </button>
+  <p class="box-hint mono" id="box-hint" aria-live="polite">Опустите письмо, чтобы скопировать мою почту</p>
+  <h2 class="rv">…или напишите мне<br>в <em>Telegram</em></h2>
+  <a class="btn" href="https://t.me/Tarikff" target="_blank" rel="noopener">Telegram @Tarikff</a>
+</section>
+
+</main>
+
+<footer class="footer">
+  <span>© 2026 Владислав Изотов</span>
+  <span>Санкт-Петербург · работаю удалённо по всей России</span>
+</footer>
+
+<dialog class="lightbox" id="lightbox">
+  <form method="dialog"><button class="lightbox__close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></form>
+  <div class="lightbox__info" hidden></div>
+</dialog>
+
+<script>
+// ponytail: список работ — добавить карточку = одна строка
+// [файл, категория, название, площадка, цена, старая цена, рейтинг, оценок, что сделано]
+const works = [
+  ['01-headphones', 'tech', 'Беспроводные наушники', 'WB', 2490, 5990, 4.9, 3184, 'Чёрные наушники в ленте все на одно лицо. Синий неон и три цифры, которые читаются даже с превью.'],
+  ['13-newyear-tea', 'home', 'Новогодний чайный набор', 'WB', 1290, 2190, 4.8, 862, 'Сезонная версия к декабрю: подарочное настроение, а цена и вкусы по-прежнему читаются.'],
+  ['04-serum', 'beauty', 'Сыворотка для лица', 'Ozon', 890, 1590, 4.9, 1517, 'Тёплый натуральный стиль, акцент на 10% и результат за 14 дней.'],
+  ['07-suit', 'fashion', 'Костюм оверсайз', 'WB', 3490, 6990, 4.7, 2240, 'Мягкий бежевый, состав и размеры прямо на главном слайде, чтобы не спрашивали в чате.'],
+  ['02-humidifier', 'home', 'Увлажнитель воздуха', 'Ozon', 2790, 4990, 4.8, 1046, 'Главные вопросы покупателя вынесены крупно: на это смотрят первым.'],
+  ['08-sneakers', 'fashion', 'Кроссовки для бега', 'WB', 4290, 8590, 4.8, 2731, 'Динамичная подача, технология подошвы в двух словах.'],
+  ['05-hair-styler', 'beauty', 'Фен-стайлер 5 в 1', 'WB', 3990, 9990, 4.9, 4102, 'Пять насадок на одном слайде и никакой каши.'],
+  ['03-robot-vacuum', 'tech', 'Робот-пылесос', 'Ozon', 12990, 24990, 4.8, 1873, 'Сложная техника простым языком: три ключевые цифры вместо таблицы.'],
+  ['11-magnetic-blocks', 'kids', 'Магнитный конструктор', 'WB', 1890, 3490, 4.9, 958, 'Яркая карточка для родителей: возраст, безопасность, что в комплекте.'],
+  ['06-candle', 'home', 'Аромасвеча', 'Ozon', 690, 1190, 4.9, 611, 'Уют, который хочется почувствовать через экран.'],
+  ['09-protein', 'fashion', 'Протеин', 'WB', 1590, 2490, 4.8, 3390, 'Вкус, порции и белок на порцию крупно.'],
+  ['10-thermo-mug', 'home', 'Термокружка', 'Ozon', 990, 1790, 4.7, 1288, 'Сколько держит тепло: главная цифра на главном слайде.'],
+  ['12-organizer', 'home', 'Органайзеры', 'WB', 790, 1390, 4.8, 740, 'Порядок до и после: выгода видна без текста.'],
+];
+const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+const marks = n => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'оценка' : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 'оценки' : 'оценок'; };
+const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+const tile = ([f, cat, name, mp, price, old, rate, cnt]) => `
+  <li><button class="tile is-${mp === 'WB' ? 'wb' : 'oz'}" data-work="${f}" aria-label="${name}: что сделано в карточке">
+    <span class="tile__img"><img src="img/cards/${f}.webp" alt="${name}, карточка товара" loading="lazy" width="900" height="1200"></span>
+    <span class="tile__price"><b>${rub(price)}</b><s>${rub(old)}</s><em class="tile__sale">−${Math.round((1 - price / old) * 100)}%</em></span>
+    <span class="tile__name">${name}</span>
+    <span class="tile__rate">${star} ${rate} · ${cnt.toLocaleString('ru-RU')}<span class="tile__marks"> ${marks(cnt)}</span><i class="mp mp--${mp.toLowerCase()}">${mp}</i></span>
+    <span class="tile__buy" aria-hidden="true">В корзину</span>
+  </button></li>`;
+
+const grid = document.getElementById('grid');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let filter = 'all';
+const render = () => grid.innerHTML = works.filter(w => filter === 'all' || w[1] === filter).map(tile).join('') + `
+  <li><a class="tile tile--you" href="https://t.me/Tarikff" target="_blank" rel="noopener">
+    <span class="tile__img"><b>Ваш<br>товар</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+    <span class="tile__price"><b>Цена по запросу</b></span>
+    <span class="tile__name">Пришлите фото и характеристики, назову цену и срок до старта</span>
+    <span class="tile__buy">Написать в Telegram</span>
+  </a></li>`;
+
+document.querySelector('.filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('is-on', c === b));
+  filter = b.dataset.f; render();
+});
+
+// ponytail: один диалог и для слайдов, и для карточек; у карточки ещё текст о работе
+const lb = document.getElementById('lightbox'), lbInfo = lb.querySelector('.lightbox__info');
+function zoom(src, info) {
+  const img = lb.querySelector('img') || lb.insertBefore(Object.assign(new Image(), { alt: '' }), lbInfo);
+  img.src = src; lbInfo.hidden = !info; lbInfo.innerHTML = info || '';
+  lb.showModal();
+}
+const workInfo = w => `<i class="mp mp--${w[3].toLowerCase()}">${w[3] === 'WB' ? 'Wildberries' : 'Ozon'}</i><b>${w[2]}</b><p>${w[8]}</p>`;
+const slideInfo = () => {   // текст активного слайда из списка рядом
+  const all = [...document.querySelectorAll('.pdp__item')], b = all.find(o => o.getAttribute('aria-pressed') === 'true');
+  const [t, d] = [b.querySelector('b').textContent, b.querySelector('span').lastChild.textContent];
+  return `<i class="mp mp--slide">Слайд ${all.indexOf(b) + 1} из ${all.length}</i><b>${t}</b><p>${d}</p>`;
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-work]'), z = e.target.closest('[data-zoom]');
+  if (t) zoom(`img/cards/${t.dataset.work}.webp`, workInfo(works.find(w => w[0] === t.dataset.work)));
+  else if (z) zoom(z.dataset.zoom, slideInfo());
+  else if (e.target === lb) lb.close();
+});
+
+render();
+
+// галерея примера карточки
+const pdpImg = document.getElementById('pdp-img');
+const pdpItems = [...document.querySelectorAll('.pdp__item')], pdpCap = document.getElementById('pdp-cap'), pdpMain = pdpImg.parentElement;
+let pdpAt = 0;
+function pdpSel(i) {
+  pdpAt = (i + pdpItems.length) % pdpItems.length;
+  const b = pdpItems[pdpAt];
+  pdpItems.forEach(o => o.setAttribute('aria-pressed', o === b));
+  pdpImg.src = b.dataset.src; pdpImg.alt = b.dataset.alt; pdpMain.dataset.zoom = b.dataset.src;
+  pdpCap.innerHTML = b.querySelector('span').innerHTML;   // подпись под миниатюрами на телефоне
+}
+pdpItems.forEach((b, i) => b.addEventListener('click', () => pdpSel(i)));
+// свайп по большому слайду листает; короткое касание по-прежнему открывает крупно
+let swX = null, swiped = false;
+pdpMain.addEventListener('pointerdown', e => { swX = e.clientX; swiped = false; });
+pdpMain.addEventListener('pointerup', e => {
+  if (swX === null) return;
+  const dx = e.clientX - swX; swX = null;
+  if (Math.abs(dx) > 40) { swiped = true; pdpSel(pdpAt + (dx < 0 ? 1 : -1)); }
+});
+pdpMain.addEventListener('click', e => { if (swiped) { e.stopPropagation(); swiped = false; } }, true);
+
+
+// ── часы и погода Петербурга ──
+const clock = document.getElementById('clock');
+const clockTick = () => clock.textContent = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit' }).format(new Date()) + ' МСК';
+clockTick(); setInterval(clockTick, 20000);
+fetch('https://api.open-meteo.com/v1/forecast?latitude=59.94&longitude=30.31&current=temperature_2m,weather_code')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => {
+    const c = d.current.weather_code, t = Math.round(d.current.temperature_2m);
+    const kind = (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'снег' : (c >= 51 && c <= 82) || c >= 95 ? 'дождь' : c === 45 || c === 48 ? 'туман' : c === 3 ? 'пасмурно' : c >= 1 ? 'облачно' : 'ясно';
+    const w = document.getElementById('weather'); w.textContent = `${t < 0 ? '−' + -t : t}°C · ${kind}`; w.hidden = false;
+  }).catch(() => {});
+
+// ── день / ночь: шнурок ──
+const root = document.documentElement, cord = document.getElementById('cord');
+const syncCord = () => cord.setAttribute('aria-checked', root.dataset.theme === 'night');
+syncCord();
+cord.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
+  try { sessionStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  cord.classList.remove('pulled'); void cord.offsetWidth; cord.classList.add('pulled');
+  syncCord(); playView();
+});
+
+// ── окно: живой вид, створки и звук города ──
+const win = document.getElementById('window'), hint = document.getElementById('w-hint');
+const vids = win.querySelectorAll('.w-vid');
+function playView() {
+  vids.forEach(v => {
+    const on = v.classList.contains(root.dataset.theme);
+    if (on && !v.src) { v.src = v.dataset.src; v.defaultPlaybackRate = v.playbackRate = .8; }
+    if (on && !reduce) v.play().catch(() => {}); else if (!on) v.pause();
+  });
+}
+addEventListener('load', playView);
+
+// ponytail: видео-петля 4 с сведена кроссфейдом; поверх свой снег — он не повторяется, поэтому стык петли не читается
+(() => {
+  if (reduce) return;
+  const cv = document.getElementById('snow'), cx = cv.getContext('2d');
+  let W = 0, H = 0, k = 1, seen = true, last = 0;
+  const flakes = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7, p: Math.random() * 6.3 }));
+  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = cv.width = r.width * d; H = cv.height = r.height * d; k = W / 860; };
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(cv);
+  (function frame(t) {
+    const dt = Math.min((t - last) / 1000, .1); last = t;
+    if (seen && !document.hidden && W) {
+      cx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += dt * (18 + 34 * f.z) * k / H;
+        f.p += dt * (.6 + f.z);
+        if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+        const x = (f.x + Math.sin(f.p) * .006 * f.z) * W;
+        cx.globalAlpha = .25 + .6 * f.z;
+        cx.beginPath(); cx.arc(x, f.y * H, (.6 + 1.9 * f.z) * k, 0, 6.3); cx.fillStyle = '#fff'; cx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  })(0);
+})();
+// ponytail: запись города (4 мин), хвост сведён в начало кроссфейдом 4 с; петля — AudioBufferSource без щелчка
+let city = null, audioOn = false;
+function sound(on) {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  if (on && !city) {
+    const ctx = new AC(), gain = ctx.createGain(), air = ctx.createBiquadFilter();
+    gain.gain.value = 0; air.type = 'lowpass'; air.frequency.value = 500;
+    gain.connect(air); air.connect(ctx.destination);
+    city = { ctx, gain, air };
+    fetch('img/room/city.m4a').then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(buf => {
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      src.loopStart = .02; src.loopEnd = buf.duration - .02;   // срез приминга AAC на краях
+      src.connect(gain); src.start(0, .02);
+    }).catch(() => {});
+  }
+  if (!city) return;
+  audioOn = on;
+  const t = city.ctx.currentTime;
+  if (on) city.ctx.resume();
+  city.gain.gain.cancelScheduledValues(t); city.gain.gain.setValueAtTime(city.gain.gain.value, t);
+  city.gain.gain.linearRampToValueAtTime(on ? .85 : 0, t + (on ? 2.2 : .6));
+  city.air.frequency.cancelScheduledValues(t); city.air.frequency.setValueAtTime(city.air.frequency.value, t);
+  city.air.frequency.linearRampToValueAtTime(on ? 12000 : 500, t + (on ? 1.6 : .6));
+  if (!on) setTimeout(() => { if (!audioOn) city.ctx.suspend(); }, 800);
+}
+function setOpen(open) {
+  win.setAttribute('aria-pressed', open);
+  win.setAttribute('aria-label', open ? 'Закрыть окно' : 'Открыть окно и услышать Петербург');
+  hint.textContent = open ? 'Опустите окно, чтобы стало тихо' : 'Поднимите окно, чтобы услышать Питер';
+  sound(open); catTurn(open);
+}
+let skipClick = false;
+win.addEventListener('click', () => {
+  if (skipClick) { skipClick = false; return; }
+  setOpen(win.getAttribute('aria-pressed') !== 'true');
+});
+// створку можно поднять рукой за ручку: чем выше, тем громче город
+const low = win.querySelector('.w-sash--low'), lift = win.querySelector('.w-lift');
+let drag = null;
+lift.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const p = win.getAttribute('aria-pressed') === 'true' ? 1 : 0;
+  drag = { y: e.clientY, from: p, p, travel: low.offsetHeight * .86, moved: false };
+  lift.setPointerCapture(e.pointerId); win.classList.add('lifting');
+});
+lift.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const d = drag.y - e.clientY;
+  if (Math.abs(d) > 4) drag.moved = true;
+  if (!drag.moved) return;
+  drag.p = Math.max(0, Math.min(1, drag.from + d / drag.travel));
+  low.style.setProperty('--lift', drag.p.toFixed(3));
+  if (drag.p > .02 && !audioOn) sound(true);
+});
+const dropSash = () => {
+  if (!drag) return;
+  const { moved, p } = drag; drag = null;
+  win.classList.remove('lifting'); low.style.removeProperty('--lift');
+  if (moved) { skipClick = true; setOpen(p > .4); setTimeout(() => skipClick = false, 60); }
+};
+lift.addEventListener('pointerup', dropSash);
+lift.addEventListener('pointercancel', dropSash);
+document.addEventListener('visibilitychange', () => { if (city && audioOn) document.hidden ? city.ctx.suspend() : city.ctx.resume(); });
+
+// ── кот: спрайт-лист из видео; на открытое окно разворачивается к нему спиной ──
+// ponytail: два листа с общей обрезкой. cat-idle — петля «сидит и дышит» (47 кадров, 12 fps).
+// cat-turn — разворот: 0–58 поворачивается к окну, 58–77 сидит спиной и поворачивает голову.
+// Спиной кадры идут туда-обратно с паузой на краях; края выбраны там, где голова в покое, поэтому без рывка.
+const catTurn = (() => {
+  const cv = document.getElementById('cat'), cx = cv.getContext('2d');
+  // ponytail: спиной кот качает головой по кадрам 58–77; между кадрами — кроссфейд, ход по косинусу, короткая пауза на краях
+  const CAT = { w: 496, h: 337, cols: 12, idleN: 47, idleFps: 12, back: [58, 77], turnFps: 30, sweep: 2.2, hold: [.3, .8] };
+  const idle = new Image(), turn = new Image();
+  cv.width = CAT.w; cv.height = CAT.h;
+  let mode = 'idle', f = 0, open = false, seen = true, acc = 0, u = 0, dir = 1, hold = 0, last = 0;
+  const tile = (img, i, al) => { cx.globalAlpha = al; cx.drawImage(img, (i % CAT.cols) * CAT.w, Math.floor(i / CAT.cols) * CAT.h, CAT.w, CAT.h, 0, 0, CAT.w, CAT.h); };
+  const draw = () => {
+    const img = mode === 'idle' ? idle : turn;
+    if (!img.complete) return;
+    const i = Math.floor(f), t = f - i;
+    cx.clearRect(0, 0, CAT.w, CAT.h);
+    tile(img, i, 1);
+    if (mode !== 'idle' && t > .02) tile(img, i + 1, t);
+    cx.globalAlpha = 1;
+  };
+  function update(dt) {
+    const [a, b] = CAT.back;
+    if (mode === 'idle') {
+      if (open && turn.complete) { mode = 'in'; f = 0; return; }
+      if ((acc += dt) >= 1 / CAT.idleFps) { acc = 0; f = (f + 1) % CAT.idleN; }
+    } else if (mode === 'in') {
+      if (!open) { mode = 'out'; return; }
+      if ((f += dt * CAT.turnFps) >= a) { f = a; mode = 'sway'; u = 0; dir = 1; hold = CAT.hold[1]; }
+    } else if (mode === 'out') {
+      if (open) { mode = 'in'; return; }
+      if ((f -= dt * CAT.turnFps) <= 0) { f = 0; mode = 'idle'; acc = 0; }
+    } else {
+      if (!open) { mode = 'out'; return; }
+      if (hold > 0) { hold -= dt; return; }
+      if ((u += dt / CAT.sweep) >= 1) { u = 0; dir = -dir; hold = CAT.hold[0] + Math.random() * (CAT.hold[1] - CAT.hold[0]); return; }
+      const e = (1 - Math.cos(Math.PI * u)) / 2;
+      f = dir > 0 ? a + (b - a) * e : b - (b - a) * e;
+    }
+  }
+  idle.onload = () => {
+    draw(); if (reduce) return;
+    new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(cv);
+    (function loop(t) {
+      const dt = Math.min((t - last) / 1000, .1); last = t;
+      if (seen && !document.hidden) { update(dt); draw(); }
+      requestAnimationFrame(loop);
+    })(0);
+  };
+  idle.decoding = turn.decoding = 'async';
+  idle.src = 'img/room/cat-idle.webp'; turn.src = 'img/room/cat-turn.webp';
+  return on => {
+    open = on;
+    if (reduce && turn.complete) { mode = on ? 'sway' : 'idle'; f = on ? CAT.back[0] : 0; draw(); }
+  };
+})();
+
+// ── почтовый ящик: письмо уходит в щель, почта копируется ──
+const box = document.getElementById('mailbox'), boxHint = document.getElementById('box-hint');
+const MAIL = 'Vlad-Izotov-seo@yandex.com', HINT = boxHint.textContent;
+let hintTimer;
+function copyMail() {
+  if (navigator.clipboard && isSecureContext) return navigator.clipboard.writeText(MAIL);
+  const t = Object.assign(document.createElement('textarea'), { value: MAIL });   // запасной путь для http
+  document.body.append(t); t.select();
+  const ok = document.execCommand('copy'); t.remove();
+  return ok ? Promise.resolve() : Promise.reject();
+}
+box.addEventListener('click', () => {
+  box.classList.remove('sent'); void box.offsetWidth; box.classList.add('sent');
+  setTimeout(() => box.classList.remove('sent'), 1600);
+  copyMail().then(() => boxHint.textContent = 'Почта скопирована: ' + MAIL, () => boxHint.textContent = 'Моя почта: ' + MAIL);
+  clearTimeout(hintTimer); hintTimer = setTimeout(() => boxHint.textContent = HINT, 5000);
+});
+
+// появление при прокрутке
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+</script>
+</body>
+</html>

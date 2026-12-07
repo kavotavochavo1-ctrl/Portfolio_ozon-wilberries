@@ -1,0 +1,7 @@
+# исходники и служебное — в репозиторий не идёт, сайт использует .webp
+img/**/*.png
+img/**/*.json
+img/me/avatar.webp
+.impeccable/
+.claude/
+PRODUCT.md
